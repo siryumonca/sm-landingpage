@@ -1,0 +1,26 @@
+/* ============================================
+   Page Transition Overlay Styles
+   Used for smooth fade transitions between pages
+   ============================================ */
+
+#page-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 999999;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Default state: hidden (for pages that fade OUT on click) */
+#page-transition-overlay.fade-out-ready {
+    opacity: 0;
+}
+
+/* Active state: visible (for pages that fade IN on load) */
+#page-transition-overlay.fade-in-ready {
+    opacity: 1;
+}
