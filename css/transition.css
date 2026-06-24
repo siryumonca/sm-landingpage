@@ -9,20 +9,50 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: #000;
+    background: #0d0d0d;
     z-index: 999999;
     pointer-events: none;
-    transition: opacity 0.5s ease;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
 }
 
 /* Default state: hidden (for pages that fade OUT on click) */
 #page-transition-overlay.fade-out-ready {
     opacity: 0;
+    transform: translateY(100%);
 }
 
 /* Active state: visible (for pages that fade IN on load) */
 #page-transition-overlay.fade-in-ready {
     opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   Premium Easing & Hover Effects
+   ============================================ */
+
+/* Sleek easing for all Divi animations */
+.et_animated {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Fluid button hover */
+.et_pb_button {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.et_pb_button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* Project image zoom hover */
+.et_pb_image img, .portfolio-image img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: transform;
+}
+.et_pb_image:hover img, .portfolio-image:hover img {
+    transform: scale(1.04);
 }
 
 /* ============================================
@@ -79,4 +109,90 @@ video {
 
 .et_had_animation {
     will-change: auto;
+}
+
+/* ============================================
+   Modern Hamburger Morph Animation
+   ============================================ */
+
+/* Hide default Divi icon font hamburger */
+.mobile_menu_bar:before,
+.et_header_style_fullscreen .et_slide_in_menu_container span.mobile_menu_bar.et_toggle_fullscreen_menu:before {
+    display: none !important;
+}
+
+/* Hamburger wrapper */
+.hamburger-lines {
+    width: 32px;
+    height: 22px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 100000;
+}
+
+/* Individual lines */
+.hamburger-lines .line {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #f8b333; /* Default blue */
+    border-radius: 3px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    transform-origin: center;
+}
+
+/* Fullscreen close menu button lines are white */
+.et_header_style_fullscreen .et_slide_in_menu_container .hamburger-lines .line {
+    background: #ffffff;
+}
+
+/* Hover color sync */
+.mobile_menu_bar:hover .hamburger-lines .line {
+    background: #f4b241; /* Orange highlight */
+}
+
+/* Morph to 'X' (Symmetrical) */
+.hamburger-lines.is-active .line1 {
+    transform: translateY(9.5px) rotate(45deg);
+}
+
+.hamburger-lines.is-active .line2 {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.hamburger-lines.is-active .line3 {
+    transform: translateY(-9.5px) rotate(-45deg);
+}
+
+/* ============================================
+   Custom Minimalist Scrollbar
+   ============================================ */
+
+/* WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0d0d; 
+}
+
+::-webkit-scrollbar-thumb {
+    background: #f8b333; 
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f4b241; 
+}
+
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #f8b333 #0d0d0d;
 }
