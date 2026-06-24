@@ -24,3 +24,59 @@
 #page-transition-overlay.fade-in-ready {
     opacity: 1;
 }
+
+/* ============================================
+   Lenis Smooth Scroll Styles
+   ============================================ */
+
+html.lenis,
+html.lenis body {
+    height: auto;
+    width: 100vw;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+/* ============================================
+   Performance Hints
+   GPU compositing & layout containment for
+   smoother animations and reduced repaints.
+   ============================================ */
+
+.et_pb_section,
+.et_pb_row {
+    contain: layout style;
+}
+
+.rs-module-wrap {
+    contain: layout style;
+}
+
+/* Defer rendering of off-screen images/videos */
+img[loading="lazy"],
+video {
+    content-visibility: auto;
+}
+
+/* Promote animated elements to their own layer */
+.et_animated {
+    will-change: transform, opacity;
+}
+
+.et_had_animation {
+    will-change: auto;
+}
